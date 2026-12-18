@@ -1,0 +1,613 @@
+{
+ "home/hero-comfort": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "home/hero-collections": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "home/hero-desktop": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "home/hero-mobile": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "age/kids": {
+  "w": 941,
+  "h": 1672,
+  "widths": [
+   480,
+   941
+  ]
+ },
+ "age/toddlers": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "age/newborn": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "age/infants": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "collections/everyday-essentials": {
+  "w": 1402,
+  "h": 1122,
+  "widths": [
+   480,
+   960,
+   1402
+  ]
+ },
+ "collections/new-arrivals": {
+  "w": 1448,
+  "h": 1086,
+  "widths": [
+   480,
+   960,
+   1448
+  ]
+ },
+ "collections/playwear": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "collections/occasion-wear": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "story/crawling": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   480,
+   960,
+   1536
+  ]
+ },
+ "story/odd-socks": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "story/puddle-day": {
+  "w": 1086,
+  "h": 1448,
+  "widths": [
+   480,
+   960,
+   1086
+  ]
+ },
+ "story/mother-and-baby": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "story/big-hug": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "story/hide-and-seek": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "products/sprout-bodysuit/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "extra/boy-elephant-portrait": {
+  "w": 1122,
+  "h": 1402,
+  "widths": [
+   480,
+   960,
+   1122
+  ]
+ },
+ "extra/boy-elephant-wide": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "products/dotty-romper/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/sprout-bodysuit/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/sprout-bodysuit/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/sprout-bodysuit/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/striped-tee/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/dotty-romper/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/dotty-romper/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/dotty-romper/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-frock/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/striped-tee/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/striped-tee/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/striped-tee/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/button-kurta/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-frock/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-frock/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-frock/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/elephant-jumper/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/button-kurta/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/button-kurta/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/button-kurta/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/dotty-co-ord-set/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/elephant-jumper/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/elephant-jumper/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/elephant-jumper/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/hat-bib-and-socks/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/dotty-co-ord-set/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/dotty-co-ord-set/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/dotty-co-ord-set/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/drawstring-shorts/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/hat-bib-and-socks/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/hat-bib-and-socks/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/hat-bib-and-socks/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-bodysuit/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/drawstring-shorts/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/drawstring-shorts/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/drawstring-shorts/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/pull-on-leggings/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-bodysuit/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-bodysuit/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-bodysuit/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-sleep-top/card": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/pull-on-leggings/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/pull-on-leggings/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/pull-on-leggings/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-sleep-top/flat-lay": {
+  "w": 1024,
+  "h": 1536,
+  "widths": [
+   480,
+   960,
+   1024
+  ]
+ },
+ "products/heart-sleep-top/worn": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ },
+ "products/heart-sleep-top/detail": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960,
+   1254
+  ]
+ }
+}

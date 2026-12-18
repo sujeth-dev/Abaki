@@ -1,0 +1,5 @@
+node_modules/
+.tw-input.css
+.vercel/
+.DS_Store
+originals/

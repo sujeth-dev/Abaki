@@ -1,0 +1,60 @@
+{
+  "_readme": "Every value in square brackets is a placeholder. Change it here, then run `npm run build`. See README.md.",
+  "brand": "abaki",
+  "siteUrl": "https://www.example.com",
+  "whatsappNumber": "",
+  "whatsappDisplay": "+91 [WhatsApp number]",
+  "email": "veersranga@gmail.com",
+  "phone": "+91 86188 36562",
+  "city": "SML Iris, RR Nagar, Bengaluru 560098",
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "pricesAreSamples": true,
+  "deliveryDays": "[X–Y]",
+  "exchangeDays": "[X]",
+  "returnWindow": "[X] days",
+  "pickupCost": "[Free or ₹ X]",
+  "pickupDetails": "[pickup details]",
+  "refundTiming": "[refund timing]",
+  "oneFreeSwap": "[to be confirmed]",
+  "deliveryCharges": "[Delivery charges and return window]",
+  "fabricNote": "[Fabric details, to be confirmed by abaki before launch]",
+  "makerNote": "[Fabric and maker details to be confirmed by abaki before launch]",
+  "careNote": "[Care steps to be confirmed with the maker for each fabric]",
+  "founderStory": "[Founder’s story: why ABAKI started, in two or three sentences. To be written by the founders.]",
+  "nameMeaning": "[Founders to confirm the meaning behind the name and mark.]",
+  "returnsIntro": "[Return and exchange rules to be confirmed by abaki. Everything in brackets is a placeholder.]",
+  "making": {
+    "sketched": "[How a piece starts: who draws it and what they think about first]",
+    "sewn": "[Where it is made and by whom]",
+    "checked": "[What gets checked before it ships: seams, snaps, labels]",
+    "packed": "[Packaging details to be confirmed]"
+  },
+  "faq": [
+    [
+      "Can I swap for a different size?",
+      "[Size swap rules to be confirmed.]"
+    ],
+    [
+      "What can’t be returned?",
+      "[For example, socks and bibs for hygiene. To be confirmed.]"
+    ],
+    [
+      "How long does a refund take?",
+      "[Refund timing to be confirmed.]"
+    ],
+    [
+      "It arrived damaged. What now?",
+      "[What to do with a damaged order, to be confirmed.]"
+    ],
+    [
+      "Can I return a gift?",
+      "[Gift return rules to be confirmed.]"
+    ]
+  ],
+  "policyNote": "[Policy text to be written by abaki before launch.]",
+  "footerNote": "Prices, policies and contact details are placeholders until launch."
+}

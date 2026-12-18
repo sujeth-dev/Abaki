@@ -1,0 +1,17 @@
+{
+  "name": "abaki-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "abaki kids' clothing website: static HTML, Tailwind CSS and a little JavaScript.",
+  "type": "module",
+  "scripts": {
+    "images": "node images.mjs",
+    "build": "node images.mjs && node build.mjs",
+    "pages": "node build.mjs",
+    "serve": "npx --yes serve dist -l 4321"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5",
+    "tailwindcss": "^3.4.17"
+  }
+}
