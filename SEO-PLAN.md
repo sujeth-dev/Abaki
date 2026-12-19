@@ -52,7 +52,7 @@ Because every canonical points to example.com, Google is being told these pages 
 - Make a 1200x630 `social-preview.jpg` and check it renders on WhatsApp, Instagram and Facebook. WhatsApp is the main sharing channel here, so test it there first.
 
 **Headings and content**
-- Home and product pages have a single `<h1>`. Good. Footer column titles are `<h3>` with no parent `<h2>`, so change them to `<p>` or a landmark label to keep a clean outline.
+- Home and product pages have a single `<h1>`. Good. The footer's `<h3>` column titles sit under the footer `<h2>`, so the heading outline is fine.
 - Add 150 to 300 words of real, parent-focused copy to each product page: fabric, fit, care, who it suits, occasions. Right now the pages are mostly UI plus one short sentence.
 - Descriptive alt text everywhere. Thumbnails in the gallery have empty alt text, which is fine since the buttons carry labels.
 - Keep the real hero image eager and loaded with `fetchpriority="high"`. The header logo is currently `loading="lazy"`; make it eager.
