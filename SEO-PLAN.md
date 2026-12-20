@@ -1,12 +1,12 @@
 # abaki.in: SEO and launch plan
 
-Audit date: 19 Dec 2026. Checked the live site (https://www.abaki.in) and this repo.
+Audit date: 19 Dec 2026. Checked the live site (https://abaki.in) and this repo.
 
 ## 0. What the audit found
 
 | Area | Status |
 | --- | --- |
-| Hosting | Vercel. HTTPS works. `abaki.in` redirects (308) to `www.abaki.in`, so **www is the canonical host**. |
+| Hosting | Vercel. HTTPS works. `www.abaki.in` redirects to `abaki.in`, so **the bare domain `https://abaki.in` is the canonical host**. |
 | All 15 pages | Return 200. A bad URL returns a real 404. Titles and meta descriptions are unique. Every image has width/height and alt text. |
 | **Canonical tags** | **Broken.** Every page says `https://www.example.com/...`. `siteUrl` in `src/data/site.json` was never changed. |
 | **sitemap.xml** | **Broken.** It lists `www.example.com` URLs, so Search Console would reject it. |
@@ -24,12 +24,12 @@ Because every canonical points to example.com, Google is being told these pages 
 
 ## Phase 1: Blockers (do first, about 1 hour of code)
 
-1. **Set `siteUrl` to `https://www.abaki.in`** in `src/data/site.json`, run `npm run pages`, and deploy. This fixes canonical, og:url, og:image, sitemap, robots and JSON-LD together.
+1. **Set `siteUrl` to `https://abaki.in`** in `src/data/site.json`, run `npm run pages`, and deploy. This fixes canonical, og:url, og:image, sitemap, robots and JSON-LD together.
 2. **Fill in the WhatsApp number** (`whatsappNumber`, `whatsappDisplay`). Every "Order" button depends on it.
 3. **Decide what Google sees while content is unfinished.** The pages currently contain "[to be confirmed]" text and sample prices. Either finish Phase 4 content quickly, or add `<meta name="robots" content="noindex">` to the placeholder pages (returns, shipping, privacy, terms, about) until they are real. Do not let Google's first impression be placeholder text.
-4. **Verify the domain in Google Search Console** (Domain property, DNS TXT record) and **Bing Webmaster Tools** (you can import from GSC). Submit `https://www.abaki.in/sitemap.xml`.
+4. **Verify the domain in Google Search Console** (Domain property, DNS TXT record) and **Bing Webmaster Tools** (you can import from GSC). Submit `https://abaki.in/sitemap.xml`.
 5. Add `/favicon.ico` plus a 48x48 and 192x192 PNG icon, and a `site.webmanifest`. Google's favicon rules prefer a multiple of 48px, and the SVG alone is not enough everywhere.
-6. Re-test after deploy: `curl -s https://www.abaki.in/ | grep canonical` must show `abaki.in`, and `grep -c example.com` on the built `dist/` must be 0.
+6. Re-test after deploy: `curl -s https://abaki.in/ | grep canonical` must show `abaki.in`, and `grep -c example.com` on the built `dist/` must be 0.
 
 ## Phase 2: On-page and structured data (code, about half a day)
 
@@ -139,7 +139,7 @@ Google and parents both look for proof that this is a real, trustworthy shop. Al
 ## Items I could not verify
 
 - Whether Google has indexed anything yet (needs Search Console).
-- Whether the DNS has email records, and whether `www.abaki.in` is the Vercel primary domain (the redirect suggests so).
+- Whether the DNS has email records, and whether `abaki.in` is the Vercel primary domain (the redirect from www suggests so).
 - Page speed numbers (no Lighthouse run was possible from this environment).
 - Search volumes and competitor rankings (no SEO tool was connected).
 
