@@ -55,6 +55,18 @@ They all live in `src/data/site.json`, apart from prices, which are in
 5. Run `npm run serve` and open http://localhost:4321 to check.
 6. Deploy `dist/` again.
 
+### Launching-soon mode
+
+`launchingSoon` in `src/data/site.json` is `true`. While it is on, the site shows a
+"Launching soon" bar, swaps every `[placeholder]` for plain wording from the
+`launch` block in the same file, hides the "Photo to come" panels, and keeps the
+About, Returns, Delivery, Privacy and Terms pages out of Google (`noindex`, not in
+the sitemap). The Order buttons say "Email us to hear first" until `whatsappNumber`
+is set, then switch to WhatsApp by themselves.
+
+At launch: fill in the values below, set `whatsappNumber`, set `pricesAreSamples` and
+`launchingSoon` to `false`, run `npm run pages`, and deploy.
+
 ### Placeholders still to fill in
 
 In `src/data/site.json`:

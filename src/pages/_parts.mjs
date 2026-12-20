@@ -1,9 +1,9 @@
 // Pieces shared by several pages: product cards, order options, the WhatsApp order box and quick view.
-import { esc, t, img, icon, rupees, site, slugify, waLink, orderMessage, ageGroups } from '../lib.mjs';
+import { esc, t, img, icon, rupees, site, slugify, waLink, orderMessage, ageGroups, soon, orderLive, notifyLink, txt } from '../lib.mjs';
 
 export const productUrl = (p) => `/products/${p.slug}`;
 export const metaLine = (p) => `${p.ageLabel}, ${p.collection}`;
-export const sampleBadge = () => (site.pricesAreSamples ? '<span class="ml-3 inline-block rounded-full bg-blush px-3 py-1 align-middle font-sans text-[13px] font-bold leading-[18px] text-forest">Sample price</span>' : '');
+export const sampleBadge = () => (site.pricesAreSamples ? `<span class="ml-3 inline-block rounded-full bg-blush px-3 py-1 align-middle font-sans text-[13px] font-bold leading-[18px] text-forest">${soon ? 'Price confirmed at launch' : 'Sample price'}</span>` : '');
 
 export function productCard(p, { sizes = '(min-width:1024px) 24vw, (min-width:640px) 45vw, 48vw', headingLevel = 3, quick = true } = {}) {
   const h = `h${headingLevel}`;
@@ -33,6 +33,11 @@ export function orderOptions(p, { idp = 'o', large = true } = {}) {
 }
 
 export function orderBox(p, { idp = 'o' } = {}) {
+  if (!orderLive) return `<section id="wa-order" class="mt-8 rounded-[28px] bg-blush p-6" aria-labelledby="${idp}-wa-title">
+    <h2 id="${idp}-wa-title" class="text-[28px] leading-[32px]">Launching soon</h2>
+    <p class="mt-3 text-[18px] leading-[28px]">Ordering on WhatsApp opens at launch. Pick a colour and age now, and email us to hear the moment the ${esc(p.name)} is ready.</p>
+    <a class="btn-terra mt-5 w-full !min-h-[60px] text-[19px]" href="${notifyLink(`Tell me when the ${p.name} launches`)}">Email us to hear first</a>
+  </section>`;
   const msg = orderMessage(p, { colour: p.colours[0].name, size: p.sizes[0], qty: 1 });
   return `<section id="wa-order" class="mt-8 rounded-[28px] bg-blush p-6" aria-labelledby="${idp}-wa-title">
     <h2 id="${idp}-wa-title" class="text-[28px] leading-[32px]">Order on WhatsApp</h2>
@@ -74,9 +79,9 @@ export function quickViewTemplate(p) {
       <p class="mt-3 text-[26px] font-bold leading-[39px]">${rupees(p.price)}${sampleBadge()}</p>
       <p class="mt-4 text-[18px] leading-[28px]">${esc(p.description)}</p>
       ${orderOptions(p, { idp: 'qv-' + p.slug })}
-      <div class="mt-7 border-t-2 border-mint pt-5"><p class="text-[18px] font-bold">Fabric and care</p><p class="mt-1 text-[16px] leading-[24px] text-moss">${t(site.fabricNote)}</p></div>
-      <a class="btn-terra mt-7 w-full" data-wa-link href="${waLink(orderMessage(p, { colour: p.colours[0].name, size: p.sizes[0] }))}" target="_blank" rel="noopener">${icon.whatsapp()} Order on WhatsApp</a>
-      <p class="mt-3 text-center text-[15px] text-moss">Sends a message to ${t(site.whatsappDisplay)}.</p>
+      <div class="mt-7 border-t-2 border-mint pt-5"><p class="text-[18px] font-bold">Fabric and care</p><p class="mt-1 text-[16px] leading-[24px] text-moss">${t(txt('fabricNote'))}</p></div>
+      ${orderLive ? `<a class="btn-terra mt-7 w-full" data-wa-link href="${waLink(orderMessage(p, { colour: p.colours[0].name, size: p.sizes[0] }))}" target="_blank" rel="noopener">${icon.whatsapp()} Order on WhatsApp</a>
+      <p class="mt-3 text-center text-[15px] text-moss">Sends a message to ${t(site.whatsappDisplay)}.</p>` : `<a class="btn-terra mt-7 w-full" href="${notifyLink(`Tell me when the ${p.name} launches`)}">Launching soon: email us to hear first</a>`}
       <p class="mt-5 text-center"><a class="link text-[17px]" href="${productUrl(p)}">See full details</a></p>
     </div>
   </div>`)}

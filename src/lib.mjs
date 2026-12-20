@@ -39,6 +39,21 @@ export function waLink(message) {
   const num = String(site.whatsappNumber || '').replace(/\D/g, '');
   return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
 }
+// Launch mode. `soon` swaps placeholder text for plain "shared at launch" wording.
+// Order buttons use WhatsApp once a number is set; until then they email us instead.
+export const soon = !!site.launchingSoon;
+export const orderLive = String(site.whatsappNumber || '').replace(/\D/g, '').length > 0;
+export const txt = (key) => {
+  const get = (o) => key.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+  const v = soon ? get(site.launch || {}) : undefined;
+  return v !== undefined ? v : get(site);
+};
+export const notifyLink = (subject = 'Tell me when abaki launches') => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+export function chatButton(message, { cls = 'btn-terra', label = 'Message us on WhatsApp', attrs = '' } = {}) {
+  return orderLive
+    ? `<a class="${cls}" href="${waLink(message)}" target="_blank" rel="noopener"${attrs ? ' ' + attrs : ''}>${icon.whatsapp()} ${label}</a>`
+    : `<a class="${cls}" href="${notifyLink()}">Email us to hear first</a>`;
+}
 export const orderMessage = (p, { colour, size, qty = 1, gift = false } = {}) =>
   `Hi abaki! I would like to order:\n${p.name}\nColour: ${colour}\nAge: ${size}\nQuantity: ${qty}` + (gift ? '\nGift wrap with a note: yes' : '');
 
@@ -85,6 +100,7 @@ export const navArc = (w = 44) => `<svg class="nav-arc" aria-hidden="true" width
 function header(active) {
   const link = (href, label, key) => `<a class="nav-link" href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}${navArc()}</a>`;
   return `<a href="#main" class="sr-only-focusable fixed left-4 top-4 z-[100] rounded-full bg-forest px-5 py-3 font-bold text-white">Skip to content</a>
+${soon ? `<div class="bg-forest px-4 py-2 text-center text-[15px] font-semibold text-blush" role="note">Launching soon. Ordering opens at launch. <a class="underline underline-offset-4" href="${notifyLink()}">Email us to hear first</a></div>` : ''}
 <header class="relative z-40 bg-white">
   <div class="wrap hidden grid-cols-[1fr_auto_1fr] items-center py-4 lg:grid">
     <nav aria-label="Main" class="flex items-center gap-8">${link('/', 'Home', 'home')}${link('/collections', 'Collections', 'collections')}</nav>
@@ -108,7 +124,7 @@ function header(active) {
   <nav aria-label="Mobile" class="flex flex-col gap-2 px-6 pt-6">
     ${[['/', 'Home', 'home'], ['/collections', 'Collections', 'collections'], ['/about', 'About', 'about'], ['/contact', 'Contact', 'contact'], ['/size-guide', 'Size guide', 'size'], ['/returns', 'Returns', 'returns']].map(([h, l, k]) => `<a href="${h}" class="display flex items-center justify-between border-b-2 border-mint py-4 text-[38px] leading-[44px] no-underline"${active === k ? ' aria-current="page"' : ''}>${l}${active === k ? `<svg aria-hidden="true" width="44" height="12" viewBox="0 0 44 12" fill="none"><path d="M4 9C10 1 34 1 40 9" stroke="#A9492A" stroke-width="4.5" stroke-linecap="round"/></svg>` : ''}</a>`).join('')}
   </nav>
-  <div class="px-6 pt-10"><a class="btn-terra w-full" href="${waLink('Hi abaki! I have a question.')}" target="_blank" rel="noopener">${icon.whatsapp()} Message us on WhatsApp</a></div>
+  <div class="px-6 pt-10">${chatButton('Hi abaki! I have a question.', { cls: 'btn-terra w-full' })}</div>
   ${svgImg('elephant.svg', '', 170, 125, 'mx-auto mt-12 opacity-20')}
 </dialog>
 <dialog id="search" class="m-0 w-full max-w-none bg-white text-forest" aria-label="Search">
@@ -128,7 +144,7 @@ function header(active) {
 function footer() {
   const social = ['instagram', 'facebook', 'youtube'].map((k) => {
     const label = k === 'youtube' ? 'YouTube' : k[0].toUpperCase() + k.slice(1);
-    return site.social[k] ? `<li><a href="${esc(site.social[k])}" target="_blank" rel="noopener">${label}</a></li>` : `<li><span title="Link to come">${label} <span data-placeholder>[link]</span></span></li>`;
+    return site.social[k] ? `<li><a href="${esc(site.social[k])}" target="_blank" rel="noopener">${label}</a></li>` : (soon ? '' : `<li><span title="Link to come">${label} <span data-placeholder>[link]</span></span></li>`);
   }).join('');
   const mail = site.email.startsWith('[') ? t(site.email) : `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`;
   const phone = site.phone.startsWith('[') ? t(site.phone) : `<a href="tel:${esc(site.phone.replace(/\s/g, ''))}">${esc(site.phone)}</a>`;
@@ -144,12 +160,12 @@ function footer() {
       ${col('Shop', `<li><a href="/collections">All collections</a></li><li><a href="/collections?tab=category">By category</a></li><li><a href="/collections?tab=age">By age</a></li><li><a href="/collections?collection=new-arrivals">New arrivals</a></li>`)}
       ${col('abaki', `<li><a href="/">Home</a></li><li><a href="/about">Our story</a></li><li><a href="/#comfort">Comfort and quality</a></li><li><a href="/contact">Contact</a></li>`)}
       ${col('Help', `<li><a href="/size-guide">Size guide</a></li><li><a href="/returns">Returns and exchanges</a></li><li><a href="/shipping">Delivery</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li>`)}
-      ${col('Contact', `<li><a href="${waLink('Hi abaki! I have a question.')}" target="_blank" rel="noopener">WhatsApp</a></li><li>${mail}</li><li>${phone}</li><li>${t(site.city)}</li>${social}`)}
+      ${col('Contact', `${orderLive ? `<li><a href="${waLink('Hi abaki! I have a question.')}" target="_blank" rel="noopener">WhatsApp</a></li>` : ''}<li>${mail}</li><li>${phone}</li><li>${t(site.city)}</li>${social}`)}
     </div>
   </div>
   <div class="wrap flex flex-col gap-2 border-t-2 border-clay py-6 text-[15px] md:flex-row md:justify-between">
     <p>© ${new Date().getFullYear()} abaki</p>
-    ${site.footerNote ? `<p>${t(site.footerNote)}</p>` : ''}
+    ${txt('footerNote') ? `<p>${t(txt('footerNote'))}</p>` : ''}
   </div>
 </footer>`;
 }
@@ -158,11 +174,10 @@ function footer() {
 export const abs = (u = '') => site.siteUrl.replace(/\/$/, '') + u;
 export const DEFAULT_TITLE = 'abaki | Baby and kids clothes from birth to six, India';
 
-// Info pages that still hold [bracketed] placeholder text are kept out of Google
-// (noindex, and left out of the sitemap). They switch to indexable by themselves
-// once every placeholder on the page has been replaced.
+// Info pages are kept out of Google (noindex, and left out of the sitemap) while
+// the site is in launching-soon mode or the page still holds [bracketed] text.
 const HIDE_WHILE_PLACEHOLDER = ['/about', '/returns', '/shipping', '/privacy', '/terms'];
-export const isNoindex = (p) => p.urlPath === '/404' || (HIDE_WHILE_PLACEHOLDER.includes(p.urlPath) && p.body.includes('data-placeholder'));
+export const isNoindex = (p) => p.urlPath === '/404' || (HIDE_WHILE_PLACEHOLDER.includes(p.urlPath) && (soon || p.body.includes('data-placeholder')));
 
 export const breadcrumbLd = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',

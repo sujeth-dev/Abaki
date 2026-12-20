@@ -1,13 +1,20 @@
 {
-  "_readme": "Every value in square brackets is a placeholder. Change it here, then run `npm run build`. See README.md.",
+  "_readme": "Every value in square brackets is a placeholder. While `launchingSoon` is true the site shows the plain-English wording in `launch` instead. At launch: fill the bracketed values, set `launchingSoon` to false, set `whatsappNumber`, then run `npm run pages`. See README.md.",
   "brand": "abaki",
+  "launchingSoon": true,
   "siteUrl": "https://abaki.in",
   "whatsappNumber": "",
   "whatsappDisplay": "+91 [WhatsApp number]",
   "email": "veersranga@gmail.com",
   "phone": "+91 86188 36562",
   "city": "SML Iris, RR Nagar, Bengaluru 560098",
-  "address": { "streetAddress": "SML Iris, RR Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560098", "addressCountry": "IN" },
+  "address": {
+    "streetAddress": "SML Iris, RR Nagar",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560098",
+    "addressCountry": "IN"
+  },
   "social": {
     "instagram": "",
     "facebook": "",
@@ -57,5 +64,22 @@
     ]
   ],
   "policyNote": "[Policy text to be written by abaki before launch.]",
-  "footerNote": "Prices, policies and contact details are placeholders until launch."
+  "footerNote": "Prices, policies and contact details are placeholders until launch.",
+  "launch": {
+    "fabricNote": "Fabric details for every piece will be shared at launch.",
+    "makerNote": "Fabric and maker details will be shared at launch.",
+    "careNote": "Care steps for each piece will be listed at launch.",
+    "founderStory": "abaki is a new children’s clothing brand from Bengaluru, making soft, thoughtful clothes for little ones from birth to six. Our founders’ story will be shared here at launch.",
+    "nameMeaning": "The story behind our name and mark will be shared at launch.",
+    "returnsIntro": "We are finalising our swap and return rules. They will be published here before launch.",
+    "policyNote": "Our full policy is being finalised and will be published here before launch.",
+    "deliveryCharges": "Delivery charges and times will be published here before launch",
+    "footerNote": "Launching soon. Ordering, prices and policies will be confirmed at launch.",
+    "making": {
+      "sketched": "Each piece starts as a sketch. More about our design process at launch.",
+      "sewn": "Where and by whom our clothes are made will be shared at launch.",
+      "checked": "How we check every piece will be described here at launch.",
+      "packed": "Packaging details will be shared at launch."
+    }
+  }
 }

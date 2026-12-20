@@ -233,7 +233,7 @@ $$('[data-collections]').forEach(function (root) {
       if (plain && k === 7 && promos[1]) grid.appendChild(promos[1]);
     });
     var n = shown.length;
-    $('[data-count]', root).textContent = n + (n === 1 ? ' sample style' : ' sample styles');
+    $('[data-count]', root).textContent = n + (n === 1 ? ' style' : ' styles');
     var show = $('[data-show-count]', root); if (show) show.textContent = 'Show ' + n + (n === 1 ? ' style' : ' styles');
     var badge = $('[data-filter-count]', root); badge.hidden = !active(); badge.textContent = active();
     $('[data-empty]', root).hidden = n > 0;

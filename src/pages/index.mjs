@@ -1,4 +1,4 @@
-import { esc, t, img, svgImg, icon, site, ageGroups, collections, siteLd } from '../lib.mjs';
+import { esc, t, img, svgImg, icon, site, ageGroups, collections, siteLd, soon, txt } from '../lib.mjs';
 
 const slides = [
   {
@@ -119,7 +119,7 @@ const comfort = `<section id="comfort" class="scroll-mt-6 bg-forest py-16 text-b
       </div>
       <ul class="lg:space-y-16">${care.slice(2).map((c, i) => careItem(c, i + 3)).join('')}</ul>
     </div>
-    <p class="mt-8 text-[16px] text-sage lg:mt-14 lg:text-center">${t(site.makerNote)}</p>
+    <p class="mt-8 text-[16px] text-sage lg:mt-14 lg:text-center">${t(txt('makerNote'))}</p>
   </div>
 </section>`;
 
@@ -162,7 +162,7 @@ export default () => ({
   urlPath: '/',
   title: '',
   active: 'home',
-  description: 'abaki makes soft, thoughtful clothes for babies and children from birth to six. Shop by age or collection and order on WhatsApp.',
+  description: soon ? 'abaki makes soft, thoughtful clothes for babies and children from birth to six. Launching soon from Bengaluru. Browse the first collection.' : 'abaki makes soft, thoughtful clothes for babies and children from birth to six. Shop by age or collection and order on WhatsApp.',
   ld: [siteLd()],
   body: hero + shopByAge + featured + comfort + vision + childhood,
 });

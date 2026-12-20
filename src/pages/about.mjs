@@ -1,4 +1,4 @@
-import { t, img, svgImg, icon, site } from '../lib.mjs';
+import { t, img, svgImg, icon, site, txt, soon } from '../lib.mjs';
 
 const care = [
   ['Skin-friendly fabrics', 'Carefully selected for the softest skin there is.'],
@@ -6,7 +6,7 @@ const care = [
   ['Thoughtful design', 'Shapes made for how little ones really move.'],
   ['Fair prices', 'Quality clothing, without paying a premium.'],
 ];
-const steps = [['01', 'Sketched', site.making.sketched], ['02', 'Cut and sewn', site.making.sewn], ['03', 'Checked by hand', site.making.checked], ['04', 'Packed with care', site.making.packed]];
+const steps = [['01', 'Sketched', txt('making.sketched')], ['02', 'Cut and sewn', txt('making.sewn')], ['03', 'Checked by hand', txt('making.checked')], ['04', 'Packed with care', txt('making.packed')]];
 const people = [
   ['puddle-day', 'A child in yellow boots splashing in a puddle under a red umbrella', 'Puddle jumpers'],
   ['crawling', 'A baby crawling towards a toy elephant on a wooden floor', 'First crawlers'],
@@ -27,7 +27,7 @@ export default () => ({
       <p class="eyebrow">Our story</p>
       <h1 class="mt-3 text-[52px] leading-[54px] lg:text-[96px] lg:leading-[96px]">Made for the very first years</h1>
       <p class="mt-5 text-[20px] font-medium leading-[30px] lg:text-[24px] lg:leading-[36px]">Clothes for children from birth to six.</p>
-      <p class="mt-4 max-w-[560px] text-[18px] leading-[28px]">${t(site.founderStory)}</p>
+      <p class="mt-4 max-w-[560px] text-[18px] leading-[28px]">${t(txt('founderStory'))}</p>
       <div class="mt-8 flex flex-wrap gap-3"><a class="btn-terra" href="/collections">Shop collections ${icon.arrow()}</a><a class="btn-line" href="/size-guide#finder">Find their size</a></div>
     </div>
     <div class="h-[440px] overflow-hidden rounded-[220px_220px_28px_28px] lg:h-[640px] lg:rounded-[320px_320px_28px_28px]">${img('story/mother-and-baby', 'A mother holding her sleeping baby close by a window', { sizes: '(min-width:1024px) 42vw, 100vw', cls: 'h-full w-full object-cover', eager: true })}</div>
@@ -39,7 +39,7 @@ export default () => ({
     <p class="eyebrow">Why the elephant</p>
     <h2 id="why-title" class="mt-3 text-[44px] leading-[46px] lg:text-[72px] lg:leading-[74px]">Big ears, gentle steps</h2>
     <p class="mt-5 text-[18px] leading-[28px] lg:text-[21px] lg:leading-[32px]">Elephants are famous for looking after their young. The whole herd slows down so the smallest can keep up.</p>
-    <p class="mt-4 text-[18px] leading-[28px]">${t(site.nameMeaning)}</p>
+    <p class="mt-4 text-[18px] leading-[28px]">${t(txt('nameMeaning'))}</p>
   </div>
 </section>
 <section class="bg-forest py-16 text-blush lg:py-24" aria-labelledby="care-title">
@@ -47,16 +47,16 @@ export default () => ({
     <p class="eyebrow !text-sage">What we care about</p>
     <h2 id="care-title" class="mt-3 text-[44px] leading-[46px] lg:text-[72px] lg:leading-[74px]">Comfort, inside and out</h2>
     <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">${care.map(([h, p], i) => `<li class="border-t-2 border-pine pt-5"><span class="font-sans text-[18px] font-extrabold text-sage">0${i + 1}</span><h3 class="mt-2 text-[28px] leading-[32px] text-peach">${h}</h3><p class="mt-2 text-[17px] leading-[26px]">${p}</p></li>`).join('')}</ul>
-    <p class="mt-10 text-[16px] text-sage">${t(site.makerNote)}</p>
+    <p class="mt-10 text-[16px] text-sage">${t(txt('makerNote'))}</p>
   </div>
 </section>
 <section class="wrap py-16 lg:py-28" aria-labelledby="made-title">
   <p class="eyebrow">How a piece is made</p>
   <h2 id="made-title" class="mt-3 text-[44px] leading-[46px] lg:text-[72px] lg:leading-[74px]">From sketch to their first wear</h2>
   <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">${steps.map(([n, h, p]) => `<li class="rounded-[28px] bg-cream p-6"><span class="display text-[40px] leading-[40px] text-terra">${n}</span><h3 class="mt-3 text-[28px] leading-[32px]">${h}</h3><p class="mt-2 text-[17px] leading-[26px]">${t(p)}</p></li>`).join('')}</ol>
-  <div class="mt-10 grid gap-6 lg:grid-cols-2">
+  ${soon ? '' : `<div class="mt-10 grid gap-6 lg:grid-cols-2">
     ${['Photo to come: the workshop, hands at the sewing machine', 'Photo to come: the founders with the first collection'].map((c) => `<figure class="flex h-[260px] flex-col items-center justify-center gap-4 rounded-[28px] border-2 border-dashed border-fog bg-mint p-6 text-center lg:h-[340px]" data-placeholder-photo>${svgImg('elephant.svg', '', 120, 88, 'opacity-25')}<figcaption class="text-[17px] text-moss">[${c}]</figcaption></figure>`).join('')}
-  </div>
+  </div>`}
 </section>
 <section class="bg-blush py-16 lg:py-24" aria-labelledby="who-title">
   <div class="wrap">

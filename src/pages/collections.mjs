@@ -1,4 +1,4 @@
-import { esc, img, svgImg, icon, products, ageGroups, categories, collections, breadcrumbLd } from '../lib.mjs';
+import { esc, img, svgImg, icon, products, ageGroups, categories, collections, breadcrumbLd, soon } from '../lib.mjs';
 import { productCard, quickViewTemplate, quickViewDialog } from './_parts.mjs';
 
 const stagger = [13, 31, 44, 51, 54, 51, 44, 31, 13];
@@ -45,7 +45,7 @@ const filterBar = `<div class="sticky top-0 z-30 border-b-2 border-mint bg-white
         </div>
       </div>`).join('')}
     </div>
-    <p class="text-[16px] font-semibold lg:text-[18px]" aria-live="polite" data-count>${products.length} sample styles</p>
+    <p class="text-[16px] font-semibold lg:text-[18px]" aria-live="polite" data-count>${products.length} styles</p>
     <label class="flex items-center gap-2 text-[16px] font-bold lg:text-[18px]">Sort:
       <span class="relative"><select class="h-12 appearance-none rounded-full border-2 border-forest bg-white pl-4 pr-10 font-bold text-forest" data-sort>
         <option value="newest">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name</option>
@@ -106,7 +106,7 @@ export default () => ({
   urlPath: '/collections',
   title: 'Baby and kids clothes collection',
   active: 'collections',
-  description: 'Browse abaki clothes for babies and children by category, age or collection. Every piece can be ordered on WhatsApp.',
+  description: soon ? 'Browse the first abaki collection for babies and children by category, age or collection. Launching soon.' : 'Browse abaki clothes for babies and children by category, age or collection. Every piece can be ordered on WhatsApp.',
   ld: [breadcrumbLd([['Home', '/'], ['Collections', '/collections']])],
   body: `<div data-collections>
 <section class="bg-sage" aria-labelledby="coll-title">

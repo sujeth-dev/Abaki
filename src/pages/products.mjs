@@ -1,4 +1,4 @@
-import { esc, t, img, svgImg, icon, rupees, site, products, slugify, abs, breadcrumbLd } from '../lib.mjs';
+import { esc, t, img, svgImg, icon, rupees, site, products, slugify, abs, breadcrumbLd, soon, txt } from '../lib.mjs';
 import { productCard, orderOptions, orderBox, orderRoot, metaLine, sampleBadge, quickViewTemplate, quickViewDialog } from './_parts.mjs';
 
 const habits = [
@@ -26,8 +26,9 @@ function page(p) {
     ld.offers = { '@type': 'Offer', url, price: String(p.price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'abaki' } };
   }
   const colours = p.colours.map((c) => c.name.toLowerCase()).join(', ');
-  const long = `${p.description} For ${p.ageLabel}, in ${colours}. Order on WhatsApp from abaki.`;
-  const metaDescription = long.length <= 160 ? long : `${p.description} For ${p.ageLabel}. Order on WhatsApp from abaki.`;
+  const cta = soon ? 'Launching soon from abaki.' : 'Order on WhatsApp from abaki.';
+  const long = `${p.description} For ${p.ageLabel}, in ${colours}. ${cta}`;
+  const metaDescription = long.length <= 160 ? long : `${p.description} For ${p.ageLabel}. ${cta}`;
   const body = `<nav aria-label="Breadcrumb" class="wrap py-5 text-[16px]"><ol class="flex flex-wrap items-center gap-2">
     <li><a class="underline underline-offset-4" href="/collections">Collections</a></li><li aria-hidden="true">›</li>
     <li><a class="underline underline-offset-4" href="/collections?collection=${slugify(p.collection)}">${esc(p.collection)}</a></li><li aria-hidden="true">›</li>
@@ -48,12 +49,12 @@ function page(p) {
       <div class="mt-6 rounded-[20px] bg-mint p-5 text-[17px] leading-[26px]">Between two sizes? Pick the bigger one. It will last a little longer. <a class="link" href="/size-guide#finder">Find their size in 30 seconds</a></div>
       ${orderBox(p, { idp: 'p' })}
       <ul class="mt-8 space-y-3 text-[17px] leading-[26px]">
-        <li class="flex gap-3"><span class="text-terra">${icon.check()}</span><span>Delivery across India in ${t(site.deliveryDays)} working days</span></li>
-        <li class="flex gap-3"><span class="text-terra">${icon.check()}</span><span>Size exchange within ${t(site.exchangeDays)} days, unworn with tags</span></li>
+        <li class="flex gap-3"><span class="text-terra">${icon.check()}</span><span>${soon ? 'Delivery across India, with timings shared at launch' : `Delivery across India in ${t(site.deliveryDays)} working days`}</span></li>
+        <li class="flex gap-3"><span class="text-terra">${icon.check()}</span><span>${soon ? 'Size exchanges, unworn with tags (rules shared at launch)' : `Size exchange within ${t(site.exchangeDays)} days, unworn with tags`}</span></li>
         <li class="flex gap-3"><span class="text-terra">${icon.check()}</span><span>Gift wrap with a note, just ask in your message</span></li>
       </ul>
       <div class="mt-8 border-b-2 border-mint">
-        ${[['Fabric', t(site.fabricNote), true], ['Size and fit', esc(p.sizeFit) + ` <a class="link" href="/size-guide">See the size guide</a>`], ['Delivery and returns', `${t(site.deliveryCharges)}. Size exchanges are explained on our <a class="link" href="/returns">returns page</a>.`]].map(([h, b, open]) => `<details class="group border-t-2 border-mint"${open ? ' open' : ''}><summary class="flex min-h-14 items-center justify-between py-3 text-[19px] font-bold">${h}<span class="transition group-open:rotate-180">${icon.down()}</span></summary><div class="pb-5 text-[17px] leading-[26px]">${b}</div></details>`).join('')}
+        ${[['Fabric', t(txt('fabricNote')), true], ['Size and fit', esc(p.sizeFit) + ` <a class="link" href="/size-guide">See the size guide</a>`], ['Delivery and returns', `${t(txt('deliveryCharges'))}. Size exchanges are explained on our <a class="link" href="/returns">returns page</a>.`]].map(([h, b, open]) => `<details class="group border-t-2 border-mint"${open ? ' open' : ''}><summary class="flex min-h-14 items-center justify-between py-3 text-[19px] font-bold">${h}<span class="transition group-open:rotate-180">${icon.down()}</span></summary><div class="pb-5 text-[17px] leading-[26px]">${b}</div></details>`).join('')}
       </div>
     </div>
   </div>`)}
@@ -65,7 +66,7 @@ function page(p) {
       <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         ${habits.map(([h, b, d]) => `<li><span class="inline-flex h-[76px] w-[76px] items-center justify-center rounded-full bg-blush text-forest"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span><h3 class="mt-4 text-[26px] leading-[30px] text-peach lg:text-[28px] lg:leading-[31px]">${h}</h3><p class="mt-2 text-[17px] leading-[26px]">${b}</p></li>`).join('')}
       </ul>
-      <p class="mt-10 text-[16px] text-sage">${t(site.careNote)}</p>
+      <p class="mt-10 text-[16px] text-sage">${t(txt('careNote'))}</p>
     </div>
   </section>
   <section class="wrap py-16 lg:py-24" aria-labelledby="pairs-title">
