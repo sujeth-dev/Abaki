@@ -14,7 +14,7 @@ const ageOptions = [['0', 'Under 1 month'], ...Array.from({ length: 23 }, (_, i)
 
 export default () => ({
   urlPath: '/size-guide',
-  title: 'Size guide',
+  title: 'Baby and kids size guide by age',
   active: 'size',
   description: 'Find the right abaki size in 30 seconds with the size finder, or check the size tables for height, weight and chest.',
   body: `<section class="bg-mint">

@@ -1,4 +1,4 @@
-import { esc, t, img, svgImg, icon, site, ageGroups, collections } from '../lib.mjs';
+import { esc, t, img, svgImg, icon, site, ageGroups, collections, siteLd } from '../lib.mjs';
 
 const slides = [
   {
@@ -162,6 +162,7 @@ export default () => ({
   urlPath: '/',
   title: '',
   active: 'home',
-  description: 'abaki makes soft, thoughtful clothes for children from birth to six. Shop by age or collection and order on WhatsApp.',
+  description: 'abaki makes soft, thoughtful clothes for babies and children from birth to six. Shop by age or collection and order on WhatsApp.',
+  ld: [siteLd()],
   body: hero + shopByAge + featured + comfort + vision + childhood,
 });

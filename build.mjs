@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { execSync } from 'child_process';
-import { layout, products, site } from './src/lib.mjs';
+import { layout, products, site, isNoindex, abs } from './src/lib.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -28,15 +28,22 @@ function copyDir(from, to) {
 
 const pageDir = path.join(ROOT, 'src/pages');
 const written = [];
+const indexable = [];
 for (const f of fs.readdirSync(pageDir).filter((f) => f.endsWith('.mjs') && !f.startsWith('_')).sort()) {
   const mod = await import(pathToFileURL(path.join(pageDir, f)).href);
   const pages = [].concat(await mod.default());
-  for (const p of pages) written.push(write(p.urlPath, layout(p)));
+  for (const p of pages) {
+    written.push(write(p.urlPath, layout(p)));
+    if (!isNoindex(p)) indexable.push(p.urlPath);
+  }
 }
 
 // assets
 copyDir(path.join(ROOT, 'src/assets/fonts'), path.join(DIST, 'assets/fonts'));
 copyDir(path.join(ROOT, 'src/assets/svg'), path.join(DIST, 'assets/svg'));
+for (const f of ['icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(DIST, 'assets', f));
+fs.copyFileSync(path.join(ROOT, 'src/assets/favicon.ico'), path.join(DIST, 'favicon.ico'));
+fs.writeFileSync(path.join(DIST, 'site.webmanifest'), JSON.stringify({ name: 'abaki', short_name: 'abaki', description: 'Baby and kids clothes from birth to six.', start_url: '/', display: 'standalone', theme_color: '#1B452D', background_color: '#FCEDE2', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2) + '\n');
 for (const f of ['favicon.svg', 'apple-touch-icon.png']) if (fs.existsSync(path.join(ROOT, 'src/assets', f))) fs.copyFileSync(path.join(ROOT, 'src/assets', f), path.join(DIST, 'assets', f === 'favicon.svg' ? 'svg/favicon.svg' : f));
 const js = fs.readdirSync(path.join(ROOT, 'src/js')).sort().map((f) => `// ${f}\n` + read('src/js/' + f)).join('\n');
 fs.writeFileSync(path.join(DIST, 'assets/site.js'), `(function(){'use strict';\n${js}\n})();\n`);
@@ -48,8 +55,9 @@ fs.writeFileSync(path.join(DIST, 'products.json'), JSON.stringify(products, null
   for (const k of ['installCommand', 'buildCommand', 'outputDirectory']) delete v[k];
   fs.writeFileSync(path.join(DIST, 'vercel.json'), JSON.stringify(v, null, 2) + '\n');
 }
-fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl.replace(/\/$/, '')}/sitemap.xml\n`);
-const urls = written.filter((f) => f !== '404.html').map((f) => site.siteUrl.replace(/\/$/, '') + '/' + f.replace(/(index)?\.html$/, ''));
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+// The sitemap lists only pages that Google may index (not the 404, not pages still holding placeholders).
+const urls = indexable.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b))).map((u) => abs(u));
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 // Tailwind

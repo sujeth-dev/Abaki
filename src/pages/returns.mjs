@@ -3,8 +3,13 @@ import { esc, t, img, icon, site, waLink } from '../lib.mjs';
 const sample = 'Hi abaki, I’d like to swap a size.\nName: [your name]\nItem: Sprout bodysuit, 0–3 months\nSwap for: 3–6 months';
 const mail = site.email.startsWith('[') ? t(site.email) : `<a class="link" href="mailto:${esc(site.email)}">${esc(site.email)}</a>`;
 
+// FAQ rich-result data is added only once every answer is real, not a [placeholder].
+const faqReady = site.faq.every(([, a]) => !String(a).includes('['));
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: site.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+
 export default () => ({
   urlPath: '/returns',
+  ld: faqReady ? [faqLd] : [],
   title: 'Returns and exchanges',
   active: 'returns',
   description: 'How to swap a size or return an abaki order: message us on WhatsApp and we arrange the rest.',

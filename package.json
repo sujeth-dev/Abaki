@@ -8,6 +8,7 @@
     "images": "node images.mjs",
     "build": "node images.mjs && node build.mjs",
     "pages": "node build.mjs",
+    "icons": "node icons.mjs",
     "serve": "npx --yes serve dist -l 4321"
   },
   "devDependencies": {

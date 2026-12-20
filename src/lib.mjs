@@ -33,7 +33,7 @@ export function img(name, alt, { sizes = '100vw', cls = '', style = '', eager = 
   const st = [style, pos ? `object-position:${pos}` : ''].filter(Boolean).join(';');
   return `<img src="/img/${name}-${largest}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''}${st ? ` style="${st}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
-export const svgImg = (file, alt, w, h, cls = '') => `<img src="/assets/svg/${file}" alt="${esc(alt)}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''} loading="lazy">`;
+export const svgImg = (file, alt, w, h, cls = '', eager = false) => `<img src="/assets/svg/${file}" alt="${esc(alt)}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}${eager ? '' : ' loading="lazy"'}>`;
 
 export function waLink(message) {
   const num = String(site.whatsappNumber || '').replace(/\D/g, '');
@@ -88,7 +88,7 @@ function header(active) {
 <header class="relative z-40 bg-white">
   <div class="wrap hidden grid-cols-[1fr_auto_1fr] items-center py-4 lg:grid">
     <nav aria-label="Main" class="flex items-center gap-8">${link('/', 'Home', 'home')}${link('/collections', 'Collections', 'collections')}</nav>
-    <a href="/" class="block" aria-label="abaki home">${svgImg('logo-horizontal.svg', 'abaki', 196, 64, 'h-16 w-[196px]')}</a>
+    <a href="/" class="block" aria-label="abaki home">${svgImg('logo-horizontal.svg', 'abaki', 196, 64, 'h-16 w-[196px]', true)}</a>
     <div class="flex items-center justify-end gap-8">
       <nav aria-label="More" class="flex items-center gap-8">${link('/about', 'About', 'about')}${link('/contact', 'Contact', 'contact')}</nav>
       <button type="button" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-mint" data-open-search aria-label="Search">${icon.search()}</button>
@@ -96,7 +96,7 @@ function header(active) {
   </div>
   <div class="flex items-center justify-between px-4 py-2.5 lg:hidden">
     <button type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-full" data-open-menu aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false">${icon.menu()}</button>
-    <a href="/" aria-label="abaki home">${svgImg('logo-horizontal.svg', 'abaki', 140, 46, 'h-[46px] w-[140px]')}</a>
+    <a href="/" aria-label="abaki home">${svgImg('logo-horizontal.svg', 'abaki', 140, 46, 'h-[46px] w-[140px]', true)}</a>
     <button type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mint" data-open-search aria-label="Search">${icon.search(24)}</button>
   </div>
 </header>
@@ -154,9 +154,36 @@ function footer() {
 </footer>`;
 }
 
-export function layout({ title, description, urlPath, body, active = '', image = '/img/social-preview.jpg', head = '', json = '' }) {
-  const full = title ? `${title} | abaki` : 'abaki | Kids’ clothes from birth to six';
-  const canonical = site.siteUrl.replace(/\/$/, '') + (urlPath === '/' ? '/' : urlPath);
+// ---------- SEO helpers ----------
+export const abs = (u = '') => site.siteUrl.replace(/\/$/, '') + u;
+export const DEFAULT_TITLE = 'abaki | Baby and kids clothes from birth to six, India';
+
+// Info pages that still hold [bracketed] placeholder text are kept out of Google
+// (noindex, and left out of the sitemap). They switch to indexable by themselves
+// once every placeholder on the page has been replaced.
+const HIDE_WHILE_PLACEHOLDER = ['/about', '/returns', '/shipping', '/privacy', '/terms'];
+export const isNoindex = (p) => p.urlPath === '/404' || (HIDE_WHILE_PLACEHOLDER.includes(p.urlPath) && p.body.includes('data-placeholder'));
+
+export const breadcrumbLd = (items) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, urlPath], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(urlPath) })),
+});
+export function siteLd() {
+  const real = (v) => v && !String(v).startsWith('[');
+  const org = { '@type': 'Organization', '@id': abs('/#organization'), name: 'abaki', url: abs('/'), logo: abs('/assets/icon-512.png'), description: 'Soft, thoughtful clothes for babies and children from birth to six.' };
+  if (real(site.email)) org.email = site.email;
+  if (real(site.phone)) org.telephone = site.phone;
+  if (site.address) org.address = { '@type': 'PostalAddress', ...site.address };
+  const sameAs = Object.values(site.social || {}).filter(Boolean);
+  if (sameAs.length) org.sameAs = sameAs;
+  return { '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', '@id': abs('/#website'), url: abs('/'), name: 'abaki', inLanguage: 'en-IN', publisher: { '@id': abs('/#organization') } }] };
+}
+const ldScript = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+
+export function layout({ title, description, urlPath, body, active = '', image = '/img/social-preview.jpg', head = '', json = '', ogType = 'website', ld = [], ogExtra = '' }) {
+  const full = title ? `${title} | abaki` : DEFAULT_TITLE;
+  const canonical = abs(urlPath === '/' ? '/' : urlPath);
+  const robots = isNoindex({ urlPath, body }) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -164,20 +191,30 @@ export function layout({ title, description, urlPath, body, active = '', image =
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
+<meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="abaki">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${esc(site.siteUrl.replace(/\/$/, '') + image)}">
-<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(abs(image))}">
+<meta property="og:url" content="${esc(canonical)}">${ogExtra}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(full)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(abs(image))}">
 <meta name="theme-color" content="#1B452D">
-<link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/sniglet-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${BUILD_ID}">
 ${head}
+${ld.map(ldScript).join('\n')}
 </head>
 <body>
 ${header(active)}
@@ -191,4 +228,3 @@ ${json}
 </html>
 `;
 }
-

@@ -1,4 +1,4 @@
-import { esc, t, img, svgImg, icon, rupees, site, products, slugify } from '../lib.mjs';
+import { esc, t, img, svgImg, icon, rupees, site, products, slugify, abs, breadcrumbLd } from '../lib.mjs';
 import { productCard, orderOptions, orderBox, orderRoot, metaLine, sampleBadge, quickViewTemplate, quickViewDialog } from './_parts.mjs';
 
 const habits = [
@@ -15,10 +15,19 @@ function page(p) {
     [p.images.detail, `${p.name}, close-up of the fabric`, ''],
     [p.images.worn, `${p.name}, worn by a child`, 'center top'],
   ];
+  const url = abs(`/products/${p.slug}`);
   const ld = {
-    '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, category: p.category,
-    image: gallery.map((g) => site.siteUrl.replace(/\/$/, '') + `/img/${g[0]}-960.webp`), brand: { '@type': 'Brand', name: 'abaki' },
+    '@context': 'https://schema.org', '@type': 'Product', '@id': url + '#product', url, name: p.name, description: p.description, category: p.category,
+    color: p.colours.map((c) => c.name).join(', '),
+    image: gallery.map((g) => abs(`/img/${g[0]}-960.webp`)), brand: { '@type': 'Brand', name: 'abaki' },
   };
+  // A price goes into the page data only when it is a real price, not a sample.
+  if (!site.pricesAreSamples && p.price != null) {
+    ld.offers = { '@type': 'Offer', url, price: String(p.price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'abaki' } };
+  }
+  const colours = p.colours.map((c) => c.name.toLowerCase()).join(', ');
+  const long = `${p.description} For ${p.ageLabel}, in ${colours}. Order on WhatsApp from abaki.`;
+  const metaDescription = long.length <= 160 ? long : `${p.description} For ${p.ageLabel}. Order on WhatsApp from abaki.`;
   const body = `<nav aria-label="Breadcrumb" class="wrap py-5 text-[16px]"><ol class="flex flex-wrap items-center gap-2">
     <li><a class="underline underline-offset-4" href="/collections">Collections</a></li><li aria-hidden="true">›</li>
     <li><a class="underline underline-offset-4" href="/collections?collection=${slugify(p.collection)}">${esc(p.collection)}</a></li><li aria-hidden="true">›</li>
@@ -70,11 +79,13 @@ function page(p) {
   ${pairs.map(quickViewTemplate).join('')}`;
   return {
     urlPath: `/products/${p.slug}`,
-    title: p.name,
+    title: `${p.name} for ${p.ageLabel}`,
     active: 'collections',
-    description: `${p.description} ${p.ageLabel}. Order on WhatsApp from abaki.`,
+    description: metaDescription,
+    ogType: 'product',
+    ogExtra: !site.pricesAreSamples && p.price != null ? `\n<meta property="product:price:amount" content="${p.price}">\n<meta property="product:price:currency" content="INR">` : '',
     image: `/img/${p.images.flat}-960.webp`,
-    head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    ld: [ld, breadcrumbLd([['Home', '/'], ['Collections', '/collections'], [p.name, `/products/${p.slug}`]])],
     body,
   };
 }
