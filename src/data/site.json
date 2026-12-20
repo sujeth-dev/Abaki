@@ -1,12 +1,13 @@
 {
   "_readme": "Every value in square brackets is a placeholder. Change it here, then run `npm run build`. See README.md.",
   "brand": "abaki",
-  "siteUrl": "https://www.example.com",
+  "siteUrl": "https://www.abaki.in",
   "whatsappNumber": "",
   "whatsappDisplay": "+91 [WhatsApp number]",
   "email": "veersranga@gmail.com",
   "phone": "+91 86188 36562",
   "city": "SML Iris, RR Nagar, Bengaluru 560098",
+  "address": { "streetAddress": "SML Iris, RR Nagar", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "postalCode": "560098", "addressCountry": "IN" },
   "social": {
     "instagram": "",
     "facebook": "",

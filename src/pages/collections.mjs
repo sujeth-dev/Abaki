@@ -1,4 +1,4 @@
-import { esc, img, svgImg, icon, products, ageGroups, categories, collections } from '../lib.mjs';
+import { esc, img, svgImg, icon, products, ageGroups, categories, collections, breadcrumbLd } from '../lib.mjs';
 import { productCard, quickViewTemplate, quickViewDialog } from './_parts.mjs';
 
 const stagger = [13, 31, 44, 51, 54, 51, 44, 31, 13];
@@ -104,9 +104,10 @@ const sheet = `<dialog id="filters" class="m-0 mt-auto max-h-[92vh] max-h-[92dvh
 
 export default () => ({
   urlPath: '/collections',
-  title: 'Collections',
+  title: 'Baby and kids clothes collection',
   active: 'collections',
   description: 'Browse abaki clothes for babies and children by category, age or collection. Every piece can be ordered on WhatsApp.',
+  ld: [breadcrumbLd([['Home', '/'], ['Collections', '/collections']])],
   body: `<div data-collections>
 <section class="bg-sage" aria-labelledby="coll-title">
   <div class="wrap flex flex-col gap-6 pb-10 pt-12 lg:flex-row lg:items-end lg:justify-between lg:pb-14 lg:pt-[72px]">
